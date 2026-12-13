@@ -23,8 +23,29 @@ export function computeWorkspaceMetrics(state: ProjectWorkspaceState) {
     .reduce((sum, m) => sum + m.estimatedCost, 0);
   const nonAidMaterialsCost = totalMaterialsCost - directAidCost;
   const evaluationCost = state.evaluationCost ?? 0;
+  const awarenessBudget = state.awarenessBudget ?? 0;
+  const totalVolunteersCount = (state.volunteerRoles ?? []).reduce(
+    (sum, r) => sum + r.volunteersCount,
+    0
+  );
+  const totalPlannedVolunteerHours = (state.volunteerRoles ?? []).reduce(
+    (sum, r) => sum + r.volunteersCount * r.hoursPerVolunteerYear,
+    0
+  );
+  const totalInnovationCost = (state.innovationPilots ?? []).reduce(
+    (sum, p) => sum + (p.status === 'Descartado' ? 0 : p.pilotCost),
+    0
+  );
+  const validatedPilotsCount = (state.innovationPilots ?? []).filter(
+    (p) => p.status === 'Validado'
+  ).length;
 
-  const directCosts = totalStaffCost + totalMaterialsCost + evaluationCost;
+  const directCosts =
+    totalStaffCost +
+    totalMaterialsCost +
+    evaluationCost +
+    awarenessBudget +
+    totalInnovationCost;
   const indirectCosts = directCosts * (state.indirectRatePct / 100);
   const contingencyCosts = directCosts * (state.contingencyRatePct / 100);
   const grandTotalBudget = directCosts + indirectCosts + contingencyCosts;
@@ -51,6 +72,11 @@ export function computeWorkspaceMetrics(state: ProjectWorkspaceState) {
     directAidCost,
     nonAidMaterialsCost,
     evaluationCost,
+    awarenessBudget,
+    totalVolunteersCount,
+    totalPlannedVolunteerHours,
+    totalInnovationCost,
+    validatedPilotsCount,
     directCosts,
     indirectCosts,
     contingencyCosts,

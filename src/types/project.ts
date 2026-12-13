@@ -1,4 +1,10 @@
-export type PillarId = 'intervencion' | 'recursos' | 'marketing' | 'direccion';
+export type PillarId =
+  | 'sensibilizacion'
+  | 'intervencion'
+  | 'recursos'
+  | 'marketing'
+  | 'direccion'
+  | 'innovacion';
 
 export interface CurriculumModule {
   id: string;
@@ -133,6 +139,39 @@ export interface ProjectWorkspaceState {
   averageMonthlyGift: number;
   corporateSponsorsCount: number;
   governanceChecklist: Record<string, boolean>;
+  innovationType:
+    | 'Metodológica / Servicio'
+    | 'Digital / Tecnológica'
+    | 'Organizativa / Gobernanza'
+    | 'Alianzas / Financiación';
+  innovationHypothesis: string;
+  innovationReadiness: number;
+  innovationPilots: InnovationPilotItem[];
+  innovationChecklist: Record<string, boolean>;
+  awarenessMessage: string;
+  awarenessTargets: string[];
+  awarenessSessionsCount: number;
+  awarenessBudget: number;
+  volunteerRoles: VolunteerRolePlan[];
+  volunteerComplianceChecks: Record<string, boolean>;
+}
+
+export interface VolunteerRolePlan {
+  id: string;
+  role: string;
+  volunteersCount: number;
+  hoursPerVolunteerYear: number;
+  initialTraining: string;
+  insured: boolean;
+}
+
+export interface InnovationPilotItem {
+  id: string;
+  title: string;
+  focus: string;
+  validationMetric: string;
+  pilotCost: number;
+  status: 'En diseño' | 'En piloto' | 'Validado' | 'Descartado';
 }
 
 export type ProjectLifecycleStage = 'Elaboración' | 'Desarrollo' | 'Evaluación';

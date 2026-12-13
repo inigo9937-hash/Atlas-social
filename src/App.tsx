@@ -9,6 +9,7 @@ import { PillarId, ProjectWorkspaceState } from './types/project';
 import { PillarSection } from './components/PillarSection';
 import { ProjectDossierModal } from './components/ProjectDossierModal';
 import { EditorialFigure } from './components/EditorialFigure';
+import { ExcelWorkbookSection } from './components/ExcelWorkbookSection';
 import { computeWorkspaceMetrics, formatEuro } from './utils/projectMetrics';
 
 const STORAGE_KEY = 'atlas_proyectos_sociales_v1';
@@ -33,6 +34,25 @@ export default function App() {
             ...INITIAL_WORKSPACE_STATE.governanceChecklist,
             ...(parsed.governanceChecklist ?? {}),
           },
+          innovationChecklist: {
+            ...INITIAL_WORKSPACE_STATE.innovationChecklist,
+            ...(parsed.innovationChecklist ?? {}),
+          },
+          volunteerComplianceChecks: {
+            ...INITIAL_WORKSPACE_STATE.volunteerComplianceChecks,
+            ...(parsed.volunteerComplianceChecks ?? {}),
+          },
+          awarenessTargets: Array.isArray(parsed.awarenessTargets)
+            ? parsed.awarenessTargets
+            : INITIAL_WORKSPACE_STATE.awarenessTargets,
+          volunteerRoles:
+            Array.isArray(parsed.volunteerRoles) && parsed.volunteerRoles.length > 0
+              ? parsed.volunteerRoles
+              : INITIAL_WORKSPACE_STATE.volunteerRoles,
+          innovationPilots:
+            Array.isArray(parsed.innovationPilots) && parsed.innovationPilots.length > 0
+              ? parsed.innovationPilots
+              : INITIAL_WORKSPACE_STATE.innovationPilots,
         };
       }
     } catch {
@@ -71,10 +91,12 @@ export default function App() {
   ).length;
 
   const pillarLiveMetrics: Record<PillarId, string> = {
+    sensibilizacion: `${metrics.totalVolunteersCount} voluntarios · ${workspace.awarenessSessionsCount} sesiones previas`,
     intervencion: `${metrics.smartValidCount}/5 criterios SMART · Eval. ${workspace.evaluatorType}`,
     recursos: `${formatEuro(metrics.grandTotalBudget)} presupuesto · ${workspace.staff.length} perfiles`,
     marketing: `${workspace.marketingChannels.length} canales · ${formatEuro(metrics.grossFundraising)} captación`,
     direccion: `${governanceControlsActive}/${GOVERNANCE_CHECKLIST_ITEMS.length} controles de gobernanza`,
+    innovacion: `Madurez ${workspace.innovationReadiness}/5 · ${formatEuro(metrics.totalInnovationCost)} pilotos`,
   };
 
   return (
@@ -90,16 +112,16 @@ export default function App() {
             Atlas Social
           </a>
 
-          {/* Zone 2: 5 concise single-line nav links */}
+          {/* Zone 2: 7 concise single-line nav links */}
           <nav
             aria-label="Áreas del proyecto social"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-[#57534E]"
+            className="hidden md:flex items-center gap-4 lg:gap-5 text-xs lg:text-sm font-medium text-[#57534E]"
           >
             <a
-              href="#inicio"
+              href="#bloque-sensibilizacion"
               className="hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              Visión general
+              Sensibilización
             </a>
             <a
               href="#bloque-intervencion"
@@ -111,7 +133,7 @@ export default function App() {
               href="#bloque-recursos"
               className="hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              Finanzas y RR. HH.
+              Finanzas
             </a>
             <a
               href="#bloque-marketing"
@@ -124,6 +146,18 @@ export default function App() {
               className="hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Dirección
+            </a>
+            <a
+              href="#bloque-innovacion"
+              className="hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              I+D+i
+            </a>
+            <a
+              href="#hoja-calculo"
+              className="text-[#14532D] hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              Hoja Excel
             </a>
           </nav>
 
@@ -149,36 +183,34 @@ export default function App() {
               <div className="lg:col-span-6 flex flex-col justify-between space-y-6 py-2">
                 <div className="space-y-5">
                   <div className="text-xs font-mono text-[#57534E]">
-                    Manual vivo del Tercer Sector · 4 áreas integradas · Taller interactivo
+                    Manual vivo del Tercer Sector · 6 áreas integradas · Hoja Excel en vivo
                   </div>
 
                   <h1 className="text-4xl lg:text-[3.1rem] font-serif font-medium text-[#1C1917] leading-[1.1] tracking-tight">
-                    Cómo se diseñan, financian y dirigen proyectos sociales de impacto real
+                    Cómo se sensibilizan, diseñan, financian, innovan y dirigen proyectos sociales
                   </h1>
 
                   <p className="text-base text-[#57534E] leading-relaxed max-w-xl">
-                    Un proyecto social sólido no depende solo de la intervención técnica. Exige
-                    coordinar el diagnóstico comunitario con el cálculo real de plantilla, una
-                    estrategia ética de difusión y captación de fondos, y una gobernanza capaz de
-                    corregir desviaciones a tiempo.
+                    Un proyecto social sólido arranca antes de intervenir con la sensibilización
+                    comunitaria y la captación ética de voluntariado, y coordina el diseño técnico,
+                    el presupuesto real, el marketing, la gobernanza y la I+D+i en una hoja viva.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <a
-                    href="#bloque-intervencion"
+                    href="#bloque-sensibilizacion"
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#1C1917] hover:bg-[#292524] rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Recorrer los 4 bloques</span>
+                    <span>Comenzar por la fase previa</span>
                     <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => setIsDossierOpen(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#1C1917] bg-white border border-[#D6CEBE] hover:bg-[#F2EFE9] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  <a
+                    href="#hoja-calculo"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#14532D] bg-white border border-[#D6CEBE] hover:bg-[#F2EFE9] rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Ver ficha consolidada</span>
-                  </button>
+                    <span>Ir a la Hoja de Excel</span>
+                  </a>
                 </div>
               </div>
 
@@ -186,23 +218,27 @@ export default function App() {
                 <EditorialFigure
                   src="/src/assets/images/hero_social_impact_1797138806282.jpg"
                   alt="Mesa de trabajo de un equipo multidisciplinar diseñando un proyecto social con mapas, presupuestos y cuadernos"
-                  caption="Fig. 0 — La arquitectura de un proyecto social une el territorio, las finanzas, la comunicación y la dirección en un mismo plano operativo."
+                  caption="Fig. 0 — La arquitectura de un proyecto social une el territorio, las finanzas, la comunicación, la gobernanza y la I+D+i en un mismo plano operativo."
                   aspectClass="aspect-[16/10] lg:h-full"
                 />
               </div>
             </div>
 
-            {/* Full-width 4-Column Structural Index Strip below Hero Split */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#E7E2D8] bg-white rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-[#E7E2D8] overflow-hidden">
+            {/* Full-width 6-Area Structural Index Grid below Hero Split */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E7E2D8] border border-[#E7E2D8] rounded-xl overflow-hidden">
               {PILLARS.map((pillar) => (
                 <a
                   key={pillar.id}
                   href={`#bloque-${pillar.id}`}
-                  className="p-5 hover:bg-[#F7F4EE]/70 transition-colors flex flex-col justify-between gap-3 group"
+                  className="bg-white p-5 hover:bg-[#F7F4EE] transition-colors flex flex-col justify-between gap-3 group"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className={pillar.accentClass}>Bloque {pillar.order}</span>
+                      <span className={pillar.accentClass}>
+                        {pillar.id === 'sensibilizacion'
+                          ? `Fase previa · ${pillar.order}`
+                          : `Bloque ${pillar.order}`}
+                      </span>
                       <span className="text-[#78716C] group-hover:text-[#1C1917] transition-colors">
                         Ir →
                       </span>
@@ -221,7 +257,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4 Integrated Pillars with Curriculum + Interactive Workbenches */}
+        {/* 6 Integrated Pillars with Curriculum + Interactive Workbenches */}
         {PILLARS.map((pillar) => (
           <PillarSection
             key={pillar.id}
@@ -230,6 +266,9 @@ export default function App() {
             onUpdate={handleUpdateWorkspace}
           />
         ))}
+
+        {/* Two-Way Synced Multi-Sheet Excel Workbook */}
+        <ExcelWorkbookSection state={workspace} onUpdate={handleUpdateWorkspace} />
       </main>
 
       {/* Clean Institutional Footer */}
@@ -240,9 +279,14 @@ export default function App() {
             <span className="mx-2" aria-hidden="true">
               ·
             </span>
-            <span>Guía práctica de diseño, economía, marketing y gobernanza en el Tercer Sector</span>
+            <span>
+              Guía práctica de sensibilización, diseño, economía, marketing, gobernanza e I+D+i social
+            </span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
+            <a href="#bloque-sensibilizacion" className="hover:text-[#1C1917]">
+              Sensibilización
+            </a>
             <a href="#bloque-intervencion" className="hover:text-[#1C1917]">
               Intervención
             </a>
@@ -254,6 +298,12 @@ export default function App() {
             </a>
             <a href="#bloque-direccion" className="hover:text-[#1C1917]">
               Dirección
+            </a>
+            <a href="#bloque-innovacion" className="hover:text-[#1C1917]">
+              I+D+i
+            </a>
+            <a href="#hoja-calculo" className="hover:text-[#14532D] font-medium">
+              Hoja Excel
             </a>
           </div>
         </div>

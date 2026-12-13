@@ -257,6 +257,8 @@ export function ResourcesFinanceWorkbench({ state, onUpdate }: Props) {
     directAidCost,
     nonAidMaterialsCost,
     evaluationCost,
+    awarenessBudget,
+    totalInnovationCost,
     directCosts,
     indirectCosts,
     contingencyCosts,
@@ -364,12 +366,14 @@ export function ResourcesFinanceWorkbench({ state, onUpdate }: Props) {
     { label: '2. Recursos materiales y servicios', total: nonAidMaterialsCost },
     { label: '3. Recursos monetarios (ayudas directas/becas)', total: directAidCost },
     { label: '4. Seguimiento, evaluación y línea de base', total: evaluationCost },
+    { label: '5. Sensibilización previa y voluntariado', total: awarenessBudget },
+    { label: '6. Pilotos e I+D+i social', total: totalInnovationCost },
     {
-      label: `5. Gastos indirectos (${state.indirectRatePct.toFixed(1)} %)`,
+      label: `7. Gastos indirectos (${state.indirectRatePct.toFixed(1)} %)`,
       total: indirectCosts,
     },
     {
-      label: `6. Imprevistos y varios (${state.contingencyRatePct.toFixed(1)} %)`,
+      label: `8. Imprevistos y varios (${state.contingencyRatePct.toFixed(1)} %)`,
       total: contingencyCosts,
     },
   ];
@@ -985,7 +989,7 @@ export function ResourcesFinanceWorkbench({ state, onUpdate }: Props) {
               {/* Real Double-Entry Matrix Table */}
               <div className="pt-2 overflow-x-auto">
                 <div className="text-xs font-mono uppercase tracking-wider text-[#57534E] mb-2">
-                  Cuadro de doble entrada (6 partidas × 4 cofinanciadores)
+                  Cuadro de doble entrada (8 partidas × 4 cofinanciadores)
                 </div>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
@@ -1234,6 +1238,18 @@ export function ResourcesFinanceWorkbench({ state, onUpdate }: Props) {
                 <dt className="text-[#57534E]">Evaluación y línea de base</dt>
                 <dd className="font-mono tabular-nums font-medium text-[#1C1917]">
                   {formatEuro(evaluationCost)}
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[#57534E]">Sensibilización previa</dt>
+                <dd className="font-mono tabular-nums font-medium text-[#0F766E]">
+                  {formatEuro(awarenessBudget)}
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[#57534E]">Pilotos e I+D+i social</dt>
+                <dd className="font-mono tabular-nums font-medium text-[#4C1D95]">
+                  {formatEuro(totalInnovationCost)}
                 </dd>
               </div>
               <div className="flex justify-between pt-2 border-t border-[#EBE6DF]">

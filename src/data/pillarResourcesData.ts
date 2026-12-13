@@ -1,6 +1,27 @@
 import { ExternalResourceLink, InternalResourceKit } from '../types/project';
 
 export const INTERNAL_RESOURCE_KITS: InternalResourceKit[] = [
+  // 00. Fase Previa: Sensibilización y Voluntariado
+  {
+    id: 'kit-sen-plan',
+    pillarId: 'sensibilizacion',
+    stage: 'Elaboración',
+    title: 'Plan de Sensibilización Previa y Acogida de Voluntariado',
+    description:
+      'Documento operativo con tu mensaje comunitario, espacios de proximidad, sesiones previas y control legal (Ley 45/2015).',
+    formatLabel: 'Guía Markdown (.md)',
+    fileExtension: 'md',
+  },
+  {
+    id: 'kit-sen-cuadrante',
+    pillarId: 'sensibilizacion',
+    stage: 'Desarrollo',
+    title: 'Cuadrante de Perfiles, Horas y Seguros de Voluntariado',
+    description:
+      'Hoja lista para Excel con tus roles voluntarios complementarios, número de personas, horas anuales y formación inicial.',
+    formatLabel: 'Plantilla Excel (.csv)',
+    fileExtension: 'csv',
+  },
   // 01. Intervención
   {
     id: 'kit-int-diseno',
@@ -85,9 +106,64 @@ export const INTERNAL_RESOURCE_KITS: InternalResourceKit[] = [
     formatLabel: 'Guía Markdown (.md)',
     fileExtension: 'md',
   },
+  // 05. I+D+i Social
+  {
+    id: 'kit-inn-protocolo',
+    pillarId: 'innovacion',
+    stage: 'Elaboración',
+    title: 'Protocolo de Hipótesis y Diseño de Piloto I+D+i Social',
+    description:
+      'Ficha técnica con tu hipótesis actual, tipología Oslo, nivel de madurez (1–5) y salvaguardas éticas del experimento.',
+    formatLabel: 'Guía Markdown (.md)',
+    fileExtension: 'md',
+  },
+  {
+    id: 'kit-inn-matriz',
+    pillarId: 'innovacion',
+    stage: 'Evaluación',
+    title: 'Matriz de Experimentos, Costes Piloto y Transferencia',
+    description:
+      'Hoja estructurada para Excel con tus pilotos en curso, métricas de validación, estado y presupuesto I+D+i asignado.',
+    formatLabel: 'Plantilla Excel (.csv)',
+    fileExtension: 'csv',
+  },
 ];
 
 export const EXTERNAL_RESOURCE_LINKS: ExternalResourceLink[] = [
+  // 00. Fase Previa: Sensibilización y Voluntariado
+  {
+    id: 'ext-ley-voluntariado',
+    pillarId: 'sensibilizacion',
+    stage: 'Elaboración',
+    title: 'Ley 45/2015, de 14 de octubre, de Voluntariado',
+    organization: 'Boletín Oficial del Estado (BOE-A-2015-11072)',
+    description:
+      'Marco legal estatal sobre gratuidad, acuerdo de incorporación, seguros obligatorios, derechos, deberes y certificación.',
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11072',
+    domain: 'boe.es',
+  },
+  {
+    id: 'ext-pve',
+    pillarId: 'sensibilizacion',
+    stage: 'Desarrollo',
+    title: 'Manual del Ciclo de Gestión del Voluntariado y Voluncloud',
+    organization: 'Plataforma del Voluntariado de España (PVE)',
+    description:
+      'Guías gratuitas de captación, acogida y formación junto al portal estatal de publicación de ofertas de voluntariado.',
+    url: 'https://plataformavoluntariado.org',
+    domain: 'plataformavoluntariado.org',
+  },
+  {
+    id: 'ext-hacesfalta',
+    pillarId: 'sensibilizacion',
+    stage: 'Desarrollo',
+    title: 'Hacesfalta.org — Captación de Talento Voluntario y Guías',
+    organization: 'Fundación Hazloposible',
+    description:
+      'Canal líder en España para difundir ofertas claras de voluntariado presencial, juvenil, corporativo o digital.',
+    url: 'https://www.hacesfalta.org',
+    domain: 'hacesfalta.org',
+  },
   // 01. Intervención
   {
     id: 'ext-cepal-eml',
@@ -248,5 +324,40 @@ export const EXTERNAL_RESOURCE_LINKS: ExternalResourceLink[] = [
       'Obligaciones de publicidad activa y rendición de cuentas aplicables a entidades perceptoras de subvenciones públicas.',
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887',
     domain: 'boe.es',
+  },
+
+  // 05. I+D+i Social
+  {
+    id: 'ext-oslo-manual',
+    pillarId: 'innovacion',
+    stage: 'Elaboración',
+    title: 'Manual de Oslo (Directrices para medir la innovación)',
+    organization: 'OCDE y Eurostat',
+    description:
+      'Marco internacional estándar para clasificar innovaciones de servicio, proceso, organización y medición fuera del sector empresarial.',
+    url: 'https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en.html',
+    domain: 'oecd.org',
+  },
+  {
+    id: 'ext-social-innovation-plus',
+    pillarId: 'innovacion',
+    stage: 'Desarrollo',
+    title: 'Iniciativa FSE+ Social Innovation+ y Plataforma SIM',
+    organization: 'Comisión Europea / Centro Europeo de Competencia',
+    description:
+      'Convocatorias europeas de innovación social y banco de casos replicables en empleo, educación e inclusión.',
+    url: 'https://socialinnovationplus.eu',
+    domain: 'socialinnovationplus.eu',
+  },
+  {
+    id: 'ext-cdti',
+    pillarId: 'innovacion',
+    stage: 'Evaluación',
+    title: 'CDTI — Centro para el Desarrollo Tecnológico y la Innovación',
+    organization: 'Ministerio de Ciencia, Innovación y Universidades',
+    description:
+      'Ecosistema estatal de financiación, evaluación de impacto y redes de transferencia I+D+i con retorno social.',
+    url: 'https://www.cdti.es',
+    domain: 'cdti.es',
   },
 ];

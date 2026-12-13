@@ -6,6 +6,8 @@ import { InterventionWorkbench } from './workbenches/InterventionWorkbench';
 import { ResourcesFinanceWorkbench } from './workbenches/ResourcesFinanceWorkbench';
 import { MarketingFundraisingWorkbench } from './workbenches/MarketingFundraisingWorkbench';
 import { GovernanceWorkbench } from './workbenches/GovernanceWorkbench';
+import { InnovationWorkbench } from './workbenches/InnovationWorkbench';
+import { AwarenessVolunteerWorkbench } from './workbenches/AwarenessVolunteerWorkbench';
 import { PillarResourcesPanel } from './PillarResourcesPanel';
 
 interface Props {
@@ -126,6 +128,9 @@ export function PillarSection({ pillar, state, onUpdate }: Props) {
 
         {/* Interactive Simulation Workbench for this Pillar */}
         <div>
+          {pillar.id === 'sensibilizacion' && (
+            <AwarenessVolunteerWorkbench state={state} onUpdate={onUpdate} />
+          )}
           {pillar.id === 'intervencion' && (
             <InterventionWorkbench state={state} onUpdate={onUpdate} />
           )}
@@ -137,6 +142,9 @@ export function PillarSection({ pillar, state, onUpdate }: Props) {
           )}
           {pillar.id === 'direccion' && (
             <GovernanceWorkbench state={state} onUpdate={onUpdate} />
+          )}
+          {pillar.id === 'innovacion' && (
+            <InnovationWorkbench state={state} onUpdate={onUpdate} />
           )}
         </div>
 

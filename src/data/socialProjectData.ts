@@ -7,6 +7,100 @@ import {
 
 export const PILLARS: PillarDefinition[] = [
   {
+    id: 'sensibilizacion',
+    order: '00',
+    shortName: 'Sensibilización y Voluntariado',
+    title: 'Fase Previa · Sensibilización Comunitaria y Captación de Voluntariado',
+    subtitle: 'Preparar el territorio, construir base social y sumar voluntariado formado antes de intervenir',
+    accentHex: '#0F766E',
+    accentClass: 'text-[#0F766E]',
+    accentBgSoft: 'bg-[#0F766E]/8',
+    accentBorderSoft: 'border-[#0F766E]/25',
+    leadSummary:
+      'Antes de iniciar la intervención directa con las personas destinatarias, es clave sensibilizar al entorno cercano para derribar estigmas, legitimar el proyecto en el barrio y captar un equipo voluntario bien definido, asegurado y formado bajo la Ley 45/2015 del Voluntariado.',
+    modules: [
+      {
+        id: 'sen-comunitaria',
+        indexLabel: '0.1',
+        title: 'Sensibilización previa y alianzas de proximidad',
+        summary:
+          'Activación del tejido vecinal, educativo y profesional antes del arranque técnico para evitar el rechazo social y facilitar derivaciones tempranas.',
+        keyPoints: [
+          {
+            heading: 'Mensajes sin estigma ni asistencialismo',
+            detail:
+              'Comunica la realidad social desde los derechos y la dignidad de las personas, evitando discursos paternalistas o imágenes que revictimicen al colectivo.',
+          },
+          {
+            heading: 'Espacios clave del territorio',
+            detail:
+              'Realiza charlas previas en institutos, centros de salud, asociaciones vecinales y comercios de proximidad para dar a conocer el proyecto antes de abrir inscripciones.',
+          },
+          {
+            heading: 'Detección temprana de necesidades',
+            detail:
+              'Las acciones de sensibilización sirven también como termómetro previo para contrastar el diagnóstico inicial con la percepción real de vecinos y agentes locales.',
+          },
+        ],
+        operationalTip:
+          'Programa la campaña de sensibilización 4 a 6 semanas antes de iniciar los talleres técnicos: llegarás al día 1 con derivaciones activas y aliados locales.',
+      },
+      {
+        id: 'sen-captacion',
+        indexLabel: '0.2',
+        title: 'Captación, selección ética y marco legal (Ley 45/2015)',
+        summary:
+          'Definición clara de roles complementarios, difusión transparente de ofertas de voluntariado y cumplimiento normativo obligatorio antes de incorporar personas.',
+        keyPoints: [
+          {
+            heading: 'Complementariedad frente al empleo',
+            detail:
+              'El voluntariado enriquece el acompañamiento y la red comunitaria, pero nunca puede sustituir puestos de trabajo remunerados ni funciones sujetas a convenio.',
+          },
+          {
+            heading: 'Oferta de voluntariado clara y realista',
+            detail:
+              'Especifica tareas concretas, horario, duración del compromiso, lugar y apoyo técnico disponible antes de publicar en plataformas como Voluncloud o Hacesfalta.org.',
+          },
+          {
+            heading: 'Requisitos obligatorios de incorporación',
+            detail:
+              'Acuerdo de incorporación por escrito, póliza de seguro de accidentes y responsabilidad civil, y certificado negativo de delitos sexuales si hay contacto con menores.',
+          },
+        ],
+        operationalTip:
+          'Una entrevista inicial honesta sobre el compromiso semanal real reduce a la mitad el abandono voluntario durante los primeros tres meses.',
+      },
+      {
+        id: 'sen-acogida',
+        indexLabel: '0.3',
+        title: 'Acogida, capacitación inicial, cuidado y acreditación',
+        summary:
+          'Itinerario de bienvenida previo a la intervención para alinear expectativas, proteger la confidencialidad y fidelizar al voluntariado.',
+        keyPoints: [
+          {
+            heading: 'Formación previa al contacto directo',
+            detail:
+              'Incluye sesión sobre enfoque de derechos, límites del rol voluntario, protección de datos (RGPD) y protocolos básicos de derivación al equipo profesional.',
+          },
+          {
+            heading: 'Acompañamiento y coordinación continua',
+            detail:
+              'Asigna una persona referente técnica en la entidad para resolver dudas, revisar cuadrantes de horas y valorar la experiencia emocional del voluntariado.',
+          },
+          {
+            heading: 'Reconocimiento y certificación',
+            detail:
+              'Expide certificados de participación y competencias adquiridas al cierre y haz partícipe al voluntariado de los resultados alcanzados.',
+          },
+        ],
+        operationalTip:
+          'Presupuesta siempre seguros, formación de acogida y gastos reembolsables del voluntariado antes de arrancar: la acción voluntaria es gratuita, nunca a coste cero para la entidad.',
+        isExpandedDepth: true,
+      },
+    ],
+  },
+  {
     id: 'intervencion',
     order: '01',
     shortName: 'Intervención',
@@ -496,6 +590,100 @@ export const PILLARS: PillarDefinition[] = [
       },
     ],
   },
+  {
+    id: 'innovacion',
+    order: '05',
+    shortName: 'I+D+i Social',
+    title: 'Investigación, Desarrollo e Innovación Social (I+D+i)',
+    subtitle: 'Experimentación controlada, prototipado con evidencia y transferencia replicable',
+    accentHex: '#4C1D95',
+    accentClass: 'text-[#4C1D95]',
+    accentBgSoft: 'bg-[#4C1D95]/8',
+    accentBorderSoft: 'border-[#4C1D95]/25',
+    leadSummary:
+      'La I+D+i en proyectos sociales convierte los retos no resueltos en soluciones validadas a pequeña escala antes de comprometer todo el presupuesto. Combina investigación aplicada sobre el terreno, desarrollo experimental de prototipos con las personas destinatarias y transferencia abierta del conocimiento.',
+    modules: [
+      {
+        id: 'inn-investigacion',
+        indexLabel: '5.1',
+        title: 'Investigación aplicada y vigilancia del estado del arte',
+        summary:
+          'Antes de diseñar un piloto, analiza qué soluciones ya existen, por qué fallan los servicios actuales y qué evidencia empírica aporta la investigación participativa.',
+        keyPoints: [
+          {
+            heading: 'Detección de brechas no cubiertas',
+            detail:
+              'Diferencia entre replicar un recurso estándar y abordar una falla sistémica mediante investigación cualitativa, datos longitudinales y escucha a personas excluidas del sistema.',
+          },
+          {
+            heading: 'Vigilancia y benchmarking social',
+            detail:
+              'Revisa experiencias contrastadas (repositorios FSE+ Social Innovation+, universidades y redes locales) para adaptar soluciones probadas en lugar de partir de cero.',
+          },
+          {
+            heading: 'Formulación de hipótesis verificables',
+            detail:
+              'Todo proceso de I+D+i parte de una hipótesis explícita ("si introducimos X cambio, esperamos Y mejora medible frente al método habitual").',
+          },
+        ],
+        operationalTip:
+          'No llames innovación a cambiar el nombre de un taller tradicional: exige una hipótesis de mejora contrastable frente a una línea de base de control.',
+      },
+      {
+        id: 'inn-desarrollo',
+        indexLabel: '5.2',
+        title: 'Desarrollo experimental, prototipado y pilotaje seguro',
+        summary:
+          'Validación rápida con muestras acotadas (Producto Mínimo Viable social) protegiendo la ética, el RGPD y el presupuesto de la entidad.',
+        keyPoints: [
+          {
+            heading: 'Ciclos cortos de prototipado',
+            detail:
+              'Prueba nuevas herramientas digitales, rutas de derivación o metodologías con un grupo piloto reducido (10–20 personas) durante 6–12 semanas antes del despliegue general.',
+          },
+          {
+            heading: 'Ética experimental y no daño',
+            detail:
+              'Garantiza que ningún participante quede en peor situación si un piloto no funciona: mantén siempre el itinerario de respaldo y el consentimiento informado específico.',
+          },
+          {
+            heading: 'Presupuesto protegido de iteración',
+            detail:
+              'Asigna una partida acotada a pruebas y descartes tempranos; descartar a tiempo un enfoque ineficaz ahorra recursos de toda la ejecución anual.',
+          },
+        ],
+        operationalTip:
+          'Un piloto descartado tras 8 semanas con evidencia clara es un éxito de I+D+i: evita invertir 12 meses en una solución que las personas usuarias no adoptan.',
+      },
+      {
+        id: 'inn-innovacion',
+        indexLabel: '5.3',
+        title: 'Innovación social (Manual de Oslo), escalado y transferencia',
+        summary:
+          'Clasificación de la innovación en el Tercer Sector, medición del grado de madurez y apertura para su adopción por otras entidades o políticas públicas.',
+        keyPoints: [
+          {
+            heading: 'Cuatro ámbitos según el Manual de Oslo',
+            detail:
+              'Innovación de servicio/metodología, innovación de proceso/organizativa, innovación tecnológica/digital (accesibilidad e inclusión) e innovación en modelos de alianza y financiación.',
+          },
+          {
+            heading: 'Escala de madurez social (niveles 1 a 5)',
+            detail:
+              'Evoluciona desde 1) Exploración, 2) Prototipo de laboratorio, 3) Piloto en entorno real, 4) Validación con evidencia hasta 5) Escalado y transferencia territorial.',
+          },
+          {
+            heading: 'Transferencia y compra pública / FSE+',
+            detail:
+              'Documenta manuales de replicación, costes unitarios reales y guías abiertas para optar a convocatorias de innovación (0,7 % innovación, FSE+ Social Innovation+ o alianzas universidad-ONG).',
+          },
+        ],
+        operationalTip:
+          'Empaqueta siempre lo aprendido en un protocolo transferible de 4 páginas: los financiadores de innovación premian tanto el impacto directo como la capacidad de réplica.',
+        isExpandedDepth: true,
+      },
+    ],
+  },
 ];
 
 export const PROBLEM_TREE_CASES: ProblemTreeCase[] = [
@@ -897,4 +1085,127 @@ export const INITIAL_WORKSPACE_STATE: ProjectWorkspaceState = {
     'chk-etica-datos': true,
     'chk-cierre': false,
   },
+  innovationType: 'Metodológica / Servicio',
+  innovationHypothesis:
+    'Si incorporamos mentoría entre pares con microcredenciales digitales verificables en las primeras 6 semanas, la retención del itinerario aumentará al menos 18 puntos frente al formato de tutoría clásico.',
+  innovationReadiness: 3,
+  innovationPilots: [
+    {
+      id: 'pil-1',
+      title: 'Mentoría entre pares + pasaporte de microcredenciales',
+      focus: 'Retención temprana en jóvenes 18–25 años',
+      validationMetric: '≥ 80 % permanencia a la semana 8 frente a 62 % base',
+      pilotCost: 1450,
+      status: 'En piloto',
+    },
+    {
+      id: 'pil-2',
+      title: 'Asistente de lectura fácil para trámites de empleo y ayudas',
+      focus: 'Accesibilidad cognitiva y reducción de abandono burocrático',
+      validationMetric: 'Reducción del 40 % en incidencias de subsanación documental',
+      pilotCost: 900,
+      status: 'Validado',
+    },
+  ],
+  innovationChecklist: {
+    'inn-hipotesis': true,
+    'inn-etica': true,
+    'inn-linea-base': true,
+    'inn-transferencia': false,
+  },
+  awarenessMessage:
+    'El talento joven del distrito sur solo necesita oportunidades reales y red comunitaria de apoyo: súmate antes del arranque.',
+  awarenessTargets: [
+    'Centros educativos (IES y FP básica)',
+    'Asociaciones vecinales y centros cívicos',
+    'Pequeño comercio y tejido empresarial de barrio',
+    'Centros de salud y servicios sociales de zona',
+  ],
+  awarenessSessionsCount: 8,
+  awarenessBudget: 650,
+  volunteerRoles: [
+    {
+      id: 'vol-1',
+      role: 'Acompañamiento digital y apoyo en aula de currículum',
+      volunteersCount: 6,
+      hoursPerVolunteerYear: 50,
+      initialTraining: 'Taller lectura fácil, RGPD y brecha digital (4 h)',
+      insured: true,
+    },
+    {
+      id: 'vol-2',
+      role: 'Mentoría vecinal y dinamización comunitaria previa',
+      volunteersCount: 4,
+      hoursPerVolunteerYear: 30,
+      initialTraining: 'Acogida en derechos sociales y límites de rol (4 h)',
+      insured: true,
+    },
+  ],
+  volunteerComplianceChecks: {
+    'vol-acuerdo': true,
+    'vol-seguro': true,
+    'vol-formacion': true,
+    'vol-delitos': false,
+    'vol-certificado': true,
+  },
 };
+
+export const AWARENESS_TARGET_OPTIONS = [
+  'Centros educativos (IES y FP básica)',
+  'Asociaciones vecinales y centros cívicos',
+  'Pequeño comercio y tejido empresarial de barrio',
+  'Centros de salud y servicios sociales de zona',
+  'Universidades y escuelas de trabajo social',
+  'Medios locales y radios comunitarias',
+];
+
+export const VOLUNTEER_COMPLIANCE_ITEMS = [
+  {
+    id: 'vol-acuerdo',
+    area: 'Ley 45/2015',
+    label: 'Acuerdo de incorporación firmado con funciones, horario, duración y referente',
+  },
+  {
+    id: 'vol-seguro',
+    area: 'Protección',
+    label: 'Póliza vigente de seguro de accidentes, enfermedad y responsabilidad civil',
+  },
+  {
+    id: 'vol-formacion',
+    area: 'Acogida',
+    label: 'Formación inicial previa a la intervención, RGPD y criterio de no sustitución laboral',
+  },
+  {
+    id: 'vol-delitos',
+    area: 'Menores',
+    label: 'Certificado negativo del Registro Central de Delincuentes Sexuales (si aplica)',
+  },
+  {
+    id: 'vol-certificado',
+    area: 'Fidelización',
+    label: 'Registro de horas y acreditación certificada de experiencia voluntaria al cierre',
+  },
+];
+
+export const INNOVATION_CHECKLIST_ITEMS = [
+  {
+    id: 'inn-hipotesis',
+    area: 'Método',
+    label: 'Hipótesis de mejora formulada con métrica comparable frente al servicio habitual',
+  },
+  {
+    id: 'inn-etica',
+    area: 'Ética y RGPD',
+    label: 'Consentimiento informado de piloto, anonimización de datos y salvaguarda de no daño',
+  },
+  {
+    id: 'inn-linea-base',
+    area: 'Evidencia',
+    label: 'Grupo o registro de referencia previo para medir diferencial real de impacto',
+  },
+  {
+    id: 'inn-transferencia',
+    area: 'Transferencia',
+    label: 'Guía abierta de replicación y coste unitario documentado para escalado o FSE+',
+  },
+];

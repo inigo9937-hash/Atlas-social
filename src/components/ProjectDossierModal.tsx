@@ -41,6 +41,9 @@ export function ProjectDossierModal({ isOpen, onClose, state, onUpdate, onReset 
   const handleCopySummary = async () => {
     const text = [
       `FICHA DE PROYECTO SOCIAL: ${state.projectName}`,
+      `0. FASE PREVIA — SENSIBILIZACIÓN Y VOLUNTARIADO`,
+      `- Espacios sensibilizados (${state.awarenessTargets.length}) · ${state.awarenessSessionsCount} sesiones previas (${formatEuro(metrics.awarenessBudget)})`,
+      `- Voluntariado previsto: ${metrics.totalVolunteersCount} personas (${metrics.totalPlannedVolunteerHours} h/año)`,
       `1. INTERVENCIÓN (${activeCase.title})`,
       `- Problema central: ${state.customCentralProblem}`,
       `- Objetivo SMART: ${state.customSmartObjective}`,
@@ -56,6 +59,9 @@ export function ProjectDossierModal({ isOpen, onClose, state, onUpdate, onReset 
       `- Captación privada bruta estimada: ${formatEuro(metrics.grossFundraising)}/año (neto ${formatEuro(metrics.netFundraising)})`,
       `4. DIRECCIÓN Y GOBERNANZA`,
       `- Controles de calidad y rendición de cuentas activos: ${governanceScore}/${GOVERNANCE_CHECKLIST_ITEMS.length}`,
+      `5. I+D+i SOCIAL`,
+      `- Tipología Oslo: ${state.innovationType} (Madurez ${state.innovationReadiness}/5)`,
+      `- Pilotos activos: ${formatEuro(metrics.totalInnovationCost)} (${metrics.validatedPilotsCount}/${state.innovationPilots.length} validados)`,
     ].join('\n');
 
     try {
@@ -112,6 +118,26 @@ export function ProjectDossierModal({ isOpen, onClose, state, onUpdate, onReset 
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 bg-white border border-[#E7E2D8] rounded-lg space-y-2 md:col-span-2">
+              <div className="text-xs font-mono uppercase text-[#0F766E]">
+                00 · Fase Previa: Sensibilización y Captación de Voluntariado
+              </div>
+              <p className="text-xs text-[#57534E]">
+                <strong className="text-[#1C1917]">Sensibilización comunitaria:</strong>{' '}
+                {state.awarenessTargets.length} espacios locales ·{' '}
+                <span className="font-mono tabular-nums">
+                  {state.awarenessSessionsCount} sesiones ({formatEuro(metrics.awarenessBudget)})
+                </span>
+              </p>
+              <p className="text-xs text-[#57534E]">
+                <strong className="text-[#1C1917]">Voluntariado previsto (Ley 45/2015):</strong>{' '}
+                <span className="font-mono tabular-nums">
+                  {metrics.totalVolunteersCount} personas · {metrics.totalPlannedVolunteerHours}{' '}
+                  h/año
+                </span>
+              </p>
+            </div>
+
             <div className="p-4 bg-white border border-[#E7E2D8] rounded-lg space-y-2">
               <div className="text-xs font-mono uppercase text-[#14532D]">01 · Intervención</div>
               <p className="text-xs text-[#57534E]">
@@ -172,6 +198,24 @@ export function ProjectDossierModal({ isOpen, onClose, state, onUpdate, onReset 
               <p className="text-xs text-[#57534E]">
                 <strong className="text-[#1C1917]">Trámite convocatoria pública:</strong>{' '}
                 <span className="font-mono tabular-nums">{filingReady}/7 requisitos marcados</span>
+              </p>
+            </div>
+
+            <div className="p-4 bg-white border border-[#E7E2D8] rounded-lg space-y-2 md:col-span-2">
+              <div className="text-xs font-mono uppercase text-[#4C1D95]">
+                05 · Investigación, Desarrollo e Innovación (I+D+i Social)
+              </div>
+              <p className="text-xs text-[#57534E]">
+                <strong className="text-[#1C1917]">Tipología y madurez:</strong>{' '}
+                {state.innovationType} · Nivel{' '}
+                <span className="font-mono tabular-nums">{state.innovationReadiness}/5</span>
+              </p>
+              <p className="text-xs text-[#57534E]">
+                <strong className="text-[#1C1917]">Cartera piloto:</strong>{' '}
+                <span className="font-mono tabular-nums">
+                  {metrics.validatedPilotsCount}/{state.innovationPilots.length} validados ·{' '}
+                  {formatEuro(metrics.totalInnovationCost)} asignados
+                </span>
               </p>
             </div>
           </div>

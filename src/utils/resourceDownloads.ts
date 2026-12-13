@@ -1,4 +1,10 @@
-import { GOVERNANCE_CHECKLIST_ITEMS, GOVERNANCE_SCENARIOS, PROBLEM_TREE_CASES } from '../data/socialProjectData';
+import {
+  GOVERNANCE_CHECKLIST_ITEMS,
+  GOVERNANCE_SCENARIOS,
+  INNOVATION_CHECKLIST_ITEMS,
+  PROBLEM_TREE_CASES,
+  VOLUNTEER_COMPLIANCE_ITEMS,
+} from '../data/socialProjectData';
 import { ProjectWorkspaceState } from '../types/project';
 import { calcStaffTotalCost, computeWorkspaceMetrics, formatEuro } from './projectMetrics';
 
@@ -110,8 +116,10 @@ export function buildInternalResourceContent(
         { label: '2. Recursos materiales y servicios', total: metrics.nonAidMaterialsCost },
         { label: '3. Recursos monetarios (ayudas directas/becas)', total: metrics.directAidCost },
         { label: '4. Seguimiento, evaluación y línea de base', total: metrics.evaluationCost },
-        { label: `5. Gastos indirectos (${state.indirectRatePct.toFixed(1)} %)`, total: metrics.indirectCosts },
-        { label: `6. Imprevistos y varios (${state.contingencyRatePct.toFixed(1)} %)`, total: metrics.contingencyCosts },
+        { label: '5. Sensibilización previa y acogida voluntariado', total: metrics.awarenessBudget },
+        { label: '6. Pilotos e I+D+i social', total: metrics.totalInnovationCost },
+        { label: `7. Gastos indirectos (${state.indirectRatePct.toFixed(1)} %)`, total: metrics.indirectCosts },
+        { label: `8. Imprevistos y varios (${state.contingencyRatePct.toFixed(1)} %)`, total: metrics.contingencyCosts },
       ];
 
       const lines = [
@@ -158,6 +166,8 @@ export function buildInternalResourceContent(
         `- **Voluntariado complementario:** ${state.volunteerHoursTotal} h/año (valorizable en anexo, sin sustituir empleo)`,
         `- **Materiales, servicios y ayudas directas:** ${formatEuro(metrics.totalMaterialsCost)}`,
         `- **Evaluación y línea de base:** ${formatEuro(metrics.evaluationCost)}`,
+        `- **Sensibilización previa:** ${formatEuro(metrics.awarenessBudget)}`,
+        `- **Pilotos e I+D+i social:** ${formatEuro(metrics.totalInnovationCost)}`,
         `- **Gastos indirectos (${state.indirectRatePct.toFixed(1)} %):** ${formatEuro(metrics.indirectCosts)} (${state.indirectRatePct <= 10 ? 'DENTRO DEL LÍMITE ≤10 %' : 'REVISAR: EXCEDE 10 %'})`,
         `- **Imprevistos (${state.contingencyRatePct.toFixed(1)} %):** ${formatEuro(metrics.contingencyCosts)} (${state.contingencyRatePct <= 5 ? 'DENTRO DEL LÍMITE ≤5 %' : 'REVISAR: EXCEDE 5 %'})`,
         `- **PRESUPUESTO TOTAL:** ${formatEuro(metrics.grandTotalBudget)}`,
@@ -263,6 +273,108 @@ export function buildInternalResourceContent(
         filename: `${safeSlug}_acta_gobernanza.md`,
         mimeType: 'text/markdown;charset=utf-8;',
         content,
+      };
+    }
+
+    case 'kit-sen-plan': {
+      const content = [
+        `# PLAN DE SENSIBILIZACIÓN PREVIA Y VOLUNTARIADO — ${state.projectName}`,
+        '',
+        '## 1. Campaña Comunitaria Previa a la Intervención',
+        `- **Mensaje clave:** ${state.awarenessMessage}`,
+        `- **Sesiones y acciones previstas:** ${state.awarenessSessionsCount}`,
+        `- **Presupuesto asignado:** ${formatEuro(metrics.awarenessBudget)}`,
+        '- **Espacios activados:**',
+        ...state.awarenessTargets.map((t) => `  - ${t}`),
+        '',
+        '## 2. Captación y Acogida de Voluntariado',
+        `- **Equipo previsto:** ${metrics.totalVolunteersCount} personas voluntarias · ${metrics.totalPlannedVolunteerHours} h/año`,
+        ...(state.volunteerRoles ?? []).map(
+          (r) =>
+            `- **${r.role}:** ${r.volunteersCount} pers. × ${r.hoursPerVolunteerYear} h/año = ${r.volunteersCount * r.hoursPerVolunteerYear} h · Formación: ${r.initialTraining} (${r.insured ? 'Con seguro' : 'Pendiente seguro'})`
+        ),
+        '',
+        '## 3. Control Normativo (Ley 45/2015 del Voluntariado)',
+        ...VOLUNTEER_COMPLIANCE_ITEMS.map(
+          (item) =>
+            `- [${state.volunteerComplianceChecks?.[item.id] ? 'x' : ' '}] **${item.area}:** ${item.label}`
+        ),
+      ].join('\n');
+      return {
+        filename: `${safeSlug}_plan_sensibilizacion_voluntariado.md`,
+        mimeType: 'text/markdown;charset=utf-8;',
+        content,
+      };
+    }
+
+    case 'kit-sen-cuadrante': {
+      const header =
+        'Rol Voluntario;Personas;Horas/persona/ano;Total Horas/ano;Formacion Inicial;Seguro Incluido';
+      const rows = (state.volunteerRoles ?? []).map(
+        (r) =>
+          `${escapeCsvCell(r.role)};${r.volunteersCount};${r.hoursPerVolunteerYear};${r.volunteersCount * r.hoursPerVolunteerYear};${escapeCsvCell(r.initialTraining)};${r.insured ? 'Si' : 'No'}`
+      );
+      return {
+        filename: `${safeSlug}_cuadrante_voluntariado.csv`,
+        mimeType: 'text/csv;charset=utf-8;',
+        content:
+          '\uFEFF' +
+          [
+            header,
+            ...rows,
+            `TOTAL VOLUNTARIADO;${metrics.totalVolunteersCount};;${metrics.totalPlannedVolunteerHours};;`,
+          ].join('\n'),
+      };
+    }
+
+    case 'kit-inn-protocolo': {
+      const readinessLabels = [
+        '1. Exploración e investigación de brecha',
+        '2. Prototipo de laboratorio / co-diseño',
+        '3. Piloto controlado con grupo reducido',
+        '4. Validado con evidencia comparada',
+        '5. Listo para escalado y transferencia',
+      ];
+      const content = [
+        `# PROTOCOLO DE I+D+i SOCIAL — ${state.projectName}`,
+        '',
+        `- **Ámbito de innovación (Manual de Oslo):** ${state.innovationType}`,
+        `- **Nivel de madurez social:** ${readinessLabels[(state.innovationReadiness || 1) - 1] ?? readinessLabels[2]}`,
+        `- **Presupuesto asignado a pilotos activos:** ${formatEuro(metrics.totalInnovationCost)}`,
+        '',
+        '## 1. Hipótesis Verificable',
+        state.innovationHypothesis,
+        '',
+        '## 2. Cartera de Experimentos y Pilotos',
+        ...(state.innovationPilots ?? []).map(
+          (p) =>
+            `- **${p.title}** [${p.status} · ${formatEuro(p.pilotCost)}]\n  - Foco: ${p.focus}\n  - Métrica de validación: ${p.validationMetric}`
+        ),
+        '',
+        '## 3. Salvaguardas Éticas, RGPD y Transferencia',
+        ...INNOVATION_CHECKLIST_ITEMS.map(
+          (item) =>
+            `- [${state.innovationChecklist?.[item.id] ? 'x' : ' '}] **${item.area}:** ${item.label}`
+        ),
+      ].join('\n');
+      return {
+        filename: `${safeSlug}_protocolo_idi.md`,
+        mimeType: 'text/markdown;charset=utf-8;',
+        content,
+      };
+    }
+
+    case 'kit-inn-matriz': {
+      const header =
+        'Experimento / Piloto;Foco de intervencion;Metrica de validacion;Estado;Coste Piloto (EUR)';
+      const rows = (state.innovationPilots ?? []).map(
+        (p) =>
+          `${escapeCsvCell(p.title)};${escapeCsvCell(p.focus)};${escapeCsvCell(p.validationMetric)};${escapeCsvCell(p.status)};${p.pilotCost}`
+      );
+      return {
+        filename: `${safeSlug}_matriz_pilotos_idi.csv`,
+        mimeType: 'text/csv;charset=utf-8;',
+        content: '\uFEFF' + [header, ...rows, `TOTAL PILOTOS ACTIVOS;;;;${metrics.totalInnovationCost}`].join('\n'),
       };
     }
 
